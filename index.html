@@ -34,8 +34,6 @@ body{min-height:100vh;padding-bottom:60px}
   box-shadow:0 1px 4px rgba(0,0,0,.04);
 }
 .mh-brand{display:flex;align-items:center;gap:14px;min-width:0}
-.mh-logo{flex-shrink:0;display:flex;align-items:center}
-.mh-logo img{height:36px;width:auto;display:block}
 .mh-title{
   font-family:'Google Sans Flex',sans-serif;
   font-size:26px;font-weight:700;letter-spacing:.01em;
@@ -94,16 +92,11 @@ body.tool-mode .container{max-width:100%;padding:0}
   border-radius:10px;
 }
 .tool-col-inputs{
-  height:var(--tool-h, calc(100vh - 92px));
-  overflow-y:auto;overflow-x:hidden;
-  scrollbar-width:auto;scrollbar-color:var(--ms-blue) var(--line-soft);
+  min-width:0;
 }
-.tool-col-inputs::-webkit-scrollbar{width:10px}
-.tool-col-inputs::-webkit-scrollbar-track{background:var(--line-soft);border-radius:5px}
-.tool-col-inputs::-webkit-scrollbar-thumb{background:var(--ms-blue);border-radius:5px;border:2px solid var(--line-soft)}
 .tool-col-results{
-  position:sticky;top:0;
-  max-height:var(--tool-h, calc(100vh - 92px));
+  position:sticky;top:var(--ms-header-h, 93px);
+  max-height:calc(100vh - var(--ms-header-h, 93px) - 14px);
   overflow-y:auto;overflow-x:hidden;
   scrollbar-width:thin;scrollbar-color:var(--ms-blue) var(--line-soft);
 }
@@ -111,14 +104,14 @@ body.tool-mode .container{max-width:100%;padding:0}
 .tool-col-results::-webkit-scrollbar-track{background:var(--line-soft)}
 .tool-col-results::-webkit-scrollbar-thumb{background:var(--ms-blue);border-radius:5px}
 
-body.tool-mode{padding-bottom:0;overflow:hidden}
+body.tool-mode{padding-bottom:0}
 body.tool-mode .view{padding:0}
 
 /* column titles */
 .col-header{
   font-family:'Google Sans Flex',sans-serif;font-size:13px;font-weight:700;
   text-transform:uppercase;letter-spacing:.18em;
-  padding:12px 20px;margin-bottom:0;position:sticky;top:0;z-index:5;
+  padding:12px 20px;margin-bottom:0;position:sticky;top:var(--ms-header-h, 93px);z-index:5;
   display:flex;align-items:center;gap:10px;
 }
 .col-header::before{content:'';width:8px;height:8px;border-radius:50%;flex-shrink:0}
@@ -147,10 +140,9 @@ body.tool-mode .tool-col-inputs > :not(.col-header):first-of-type{margin-top:14p
   pointer-events:none;opacity:0;transition:opacity .15s;line-height:1.45;
 }
 .notice-ic:hover .notice-tip,.notice-ic.active .notice-tip{opacity:1;pointer-events:auto}
+@media(min-width:921px){.tool-col-results .col-header{top:0}}
 @media(max-width:920px){
   .tool-grid{grid-template-columns:1fr;padding:10px;gap:10px}
-  body.tool-mode{overflow:auto;padding-bottom:60px}
-  .tool-col-inputs{height:auto;overflow:visible;border-radius:10px}
   .tool-col-results{position:static;max-height:none;overflow:visible;border-radius:10px}
   .results-panel{max-height:none;display:block}
   .results-scroll{overflow:visible;flex:none}
@@ -489,8 +481,7 @@ footer em{font-family:'Google Sans Flex',sans-serif;font-style:italic}
 
 /* ══ MOBILE / PHONE ══ */
 @media(max-width:620px){
-  html,body{overflow-x:hidden}
-  body.tool-mode{overflow-x:hidden;overflow-y:auto}
+  body{overflow-x:clip}
   .container{max-width:100%;overflow-x:hidden}
   .tool-col-inputs,.tool-col-results,.panel,.param-block,.in2 > *,.elec-grid2 > *{min-width:0}
   .in2,.elec-grid2,.eg-right{grid-template-columns:1fr}
@@ -498,7 +489,6 @@ footer em{font-family:'Google Sans Flex',sans-serif;font-style:italic}
   .eg-right{padding-left:0;padding-top:12px}
   .masthead{height:auto;min-height:54px;padding:8px 14px;gap:10px;flex-wrap:wrap}
   .mh-brand{gap:10px}
-  .mh-logo img{height:28px}
   .mh-title{white-space:normal;font-size:17px;line-height:1.12}
   .mh-title > span:last-child{font-size:10px !important;margin-top:3px !important}
   .tool-grid{padding:10px}
@@ -531,8 +521,40 @@ footer em{font-family:'Google Sans Flex',sans-serif;font-style:italic}
   .total-unit{font-size:9.5px}
 }
 </style>
+<link rel="stylesheet" href="site-chrome.css">
 </head>
 <body>
+
+<!-- Monk Spaces website header -->
+<header class="ms-chrome">
+  <div class="ms-row">
+    <div class="ms-brand"><a href="https://monkspaces.com/"><img src="monkspaces-logo.png" width="723" height="158" alt="Monk Spaces"></a></div>
+    <nav class="ms-side" aria-label="Monk Spaces">
+      <button type="button" class="ms-toggle" aria-label="Menu" aria-expanded="false">
+        <svg class="ms-bars" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M104 333H896C929 333 958 304 958 271S929 208 896 208H104C71 208 42 237 42 271S71 333 104 333ZM104 583H896C929 583 958 554 958 521S929 458 896 458H104C71 458 42 487 42 521S71 583 104 583ZM104 833H896C929 833 958 804 958 771S929 708 896 708H104C71 708 42 737 42 771S71 833 104 833Z"/></svg>
+        <svg class="ms-x" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M742 167L500 408 258 167C246 154 233 150 217 150 196 150 179 158 167 167 154 179 150 196 150 212 150 229 154 242 171 254L408 500 167 742C138 771 138 800 167 829 196 858 225 858 254 829L496 587 738 829C750 842 767 846 783 846 800 846 817 842 829 829 842 817 846 804 846 783 846 767 842 750 829 737L588 500 833 258C863 229 863 200 833 171 804 137 775 137 742 167Z"/></svg>
+      </button>
+      <ul class="ms-menu">
+        <li><a href="https://monkspaces.com/our-work/">Our Work</a></li>
+        <li><a href="https://monkspaces.com/insights/">Insights</a></li>
+        <li><a href="https://monkspaces.com/services/">Services</a></li>
+        <li class="ms-has-sub">
+          <a href="https://monkspaces.com/our-work/" aria-expanded="false">Tools<span class="ms-caret"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></span></a>
+          <ul class="ms-sub">
+            <li><a href="https://monkspaces.com/coming-soon/">LCA / EPD Readiness</a></li>
+            <li><a href="https://dpp.monkspaces.com/">Digital Product Passport</a></li>
+            <li><a href="https://monkspaces.com/pathfinder/">Certification Pathway Finder</a></li>
+            <li><a href="https://monkspaces.com/coming-soon/">GreenPro Readiness</a></li>
+            <li><a href="https://monkspaces.com/carbonestimatortool/" aria-current="page">Carbon Estimator</a></li>
+            <li><a href="https://monkspaces.com/epr-eligibility-tool/">Epr Eligibility Tool</a></li>
+          </ul>
+        </li>
+        <li><a href="https://monkspaces.com/about/">About</a></li>
+        <li><a href="https://monkspaces.com/contact-us/">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
 <div class="container">
 
@@ -540,9 +562,6 @@ footer em{font-family:'Google Sans Flex',sans-serif;font-style:italic}
 <div id="v-tool" class="view active">
   <div class="masthead">
     <div class="mh-brand">
-      <span class="mh-logo">
-        <img src="monk-logo.png" alt="Monk Spaces"/>
-      </span>
       <span class="mh-title" style="display:flex;flex-direction:column;line-height:1.15"><span style="color:#3a5777">Carbon Estimator for Construction Products</span><span style="font-size:12px;font-weight:600;color:#e02424;letter-spacing:.01em;margin-top:4px;font-family:'Google Sans Flex',sans-serif">This is a representational mockup only — data shown is not verified and must not be used for reporting.</span></span>
     </div>
     <div class="mh-actions">
@@ -822,6 +841,37 @@ footer em{font-family:'Google Sans Flex',sans-serif;font-style:italic}
 
 </div><!-- /container -->
 
+<!-- Monk Spaces website footer -->
+<footer class="ms-chrome ms-footer">
+  <div class="ms-row">
+    <div class="ms-brand"><a href="https://monkspaces.com/"><img src="monkspaces-logo-white.png" width="723" height="240" alt="Monk Spaces"></a></div>
+    <nav class="ms-side" aria-label="Monk Spaces footer">
+      <ul class="ms-menu">
+        <li><a href="https://monkspaces.com/our-work/">Our Work</a></li>
+        <li><a href="https://monkspaces.com/insights/">Insights</a></li>
+        <li><a href="https://monkspaces.com/services/">Services</a></li>
+        <li class="ms-has-sub">
+          <a href="https://monkspaces.com/our-work/" aria-expanded="false">Tools<span class="ms-caret"><svg viewBox="0 0 320 512" aria-hidden="true"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"/></svg></span></a>
+          <ul class="ms-sub">
+            <li><a href="https://monkspaces.com/coming-soon/">LCA / EPD Readiness</a></li>
+            <li><a href="https://dpp.monkspaces.com/">Digital Product Passport</a></li>
+            <li><a href="https://monkspaces.com/pathfinder/">Certification Pathway Finder</a></li>
+            <li><a href="https://monkspaces.com/coming-soon/">GreenPro Readiness</a></li>
+            <li><a href="https://monkspaces.com/carbonestimatortool/" aria-current="page">Carbon Estimator</a></li>
+            <li><a href="https://monkspaces.com/epr-eligibility-tool/">Epr Eligibility Tool</a></li>
+          </ul>
+        </li>
+        <li><a href="https://monkspaces.com/about/">About</a></li>
+        <li><a href="https://monkspaces.com/contact-us/">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="ms-legal">
+    <p>© 2026 <a href="https://monkspaces.com/">Monk Spaces</a>. All rights reserved. Powered by <a href="https://www.studiomochaa.com/">Studio Moccha</a></p>
+  </div>
+</footer>
+<script src="site-chrome.js"></script>
+
 <script>
 /* ════════════════════════════════════════════
    BACKEND EMISSION FACTORS (not shown to user)
@@ -947,19 +997,7 @@ function setProduct(key) {
 ════════════════════════════════════════════ */
 function navigate() {
   document.body.classList.add('tool-mode');
-  requestAnimationFrame(sizeToolColumns);
 }
-
-function sizeToolColumns(){
-  if(!document.body.classList.contains('tool-mode')) return;
-  if(window.innerWidth <= 920) return;
-  const grid = document.querySelector('.tool-grid');
-  if(!grid) return;
-  const top = grid.getBoundingClientRect().top + window.scrollY;
-  const h = window.innerHeight - top - 14;
-  document.documentElement.style.setProperty('--tool-h', h + 'px');
-}
-window.addEventListener('resize', sizeToolColumns);
 
 /* ════════════════════════════════════════════
    PRODUCT DROPDOWN SWITCH
